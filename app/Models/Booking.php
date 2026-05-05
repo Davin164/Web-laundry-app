@@ -3,6 +3,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Booking extends Model {
     use HasFactory;
@@ -36,7 +37,10 @@ class Booking extends Model {
 
     public function user()             { return $this->belongsTo(User::class); }
     public function package()          { return $this->belongsTo(Package::class); }
-    public function trackingHistories(){ return $this->hasMany(TrackingHistory::class)->latest(); }
+    public function trackingHistories(): HasMany
+    {
+        return $this->hasMany(TrackingHistory::class, 'booking_id');
+    }
 
     public function getStatusLabel(): string { return self::$statusLabels[$this->status]['label'] ?? $this->status; }
     public function getStatusColor(): string { return self::$statusLabels[$this->status]['color'] ?? 'secondary'; }
@@ -44,5 +48,14 @@ class Booking extends Model {
     public static function generateCode(): string {
         $last = self::whereDate('created_at', today())->count() + 1;
         return 'LDR' . now()->format('Ymd') . str_pad($last, 4, '0', STR_PAD_LEFT);
+    }
+
+    public function calculateTotalPrice()
+    {
+        // Mengambil harga dari relasi package, default 0 jika tidak ada
+        $pricePerKg = $this->package->price ?? 0;
+
+        // Kembalikan hasil perkalian berat x harga
+        return $this->weight * $pricePerKg;
     }
 }

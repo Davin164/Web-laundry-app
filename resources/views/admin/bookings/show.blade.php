@@ -47,8 +47,17 @@
                     <div class="col-sm-6">
                         <div class="small text-muted">Total Biaya</div>
                         <div class="fw-bold text-success fs-5">
-                            Rp {{ number_format($booking->total_price, 0, ',', '.') }}
+                            {{-- Menampilkan Harga Riil (Berat x Harga Paket) --}}
+                            Rp {{ number_format($booking->weight * ($booking->package->price ?? 0), 0, ',', '.') }}
                         </div>
+                        <div class="text-muted" style="font-size: 0.75rem;">
+                            Rincian: {{ $booking->weight }} kg x Rp {{ number_format($booking->package->price, 0, ',', '.') }}
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold small">Update Berat (kg)</label>
+                        <input type="number" name="weight" step="0.1" class="form-control"
+                            value="{{ $booking->weight }}" placeholder="Masukkan berat riil...">
                     </div>
                     <div class="col-sm-6">
                         <div class="small text-muted">Tanggal Booking</div>
@@ -111,7 +120,8 @@
                         <div class="col-md-6">
                             <label class="form-label fw-semibold small">Tanggal Selesai</label>
                             <input type="date" name="finished_at" class="form-control"
-                                   value="{{ $booking->finished_at?->format('Y-m-d') }}">
+                                   value="{{ $booking->finished_at?->format('Y-m-d') }}"
+                                   min="{{ date('Y-m-d') }}">
                         </div>
                         <div class="col-12">
                             <label class="form-label fw-semibold small">Keterangan Tracking</label>

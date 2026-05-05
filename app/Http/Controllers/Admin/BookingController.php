@@ -75,11 +75,21 @@ class BookingController extends Controller {
             'status'      => 'required|in:' . implode(',', array_keys(Booking::$statusLabels)),
             'admin_notes' => 'nullable|string',
             'finished_at' => 'nullable|date',
+            'weight'      => 'nullable|numeric|min:0.1', // Tambahkan validasi berat jika admin ingin update berat
         ]);
 
         $oldStatus = $booking->status;
+
+        // LOGIKA PERBAIKAN: Hitung ulang total price jika ada berat yang diinput atau perbarui dari berat lama
+        $weight = $request->input('weight', $booking->weight);
+        if ($booking->package->type === 'kiloan' && $weight) {
+            $data['total_price'] = $booking->package->price * $weight;
+            $data['weight'] = $weight;
+        }
+
         $booking->update($data);
 
+        // Buat history tracking jika status berubah
         if ($oldStatus !== $data['status']) {
             TrackingHistory::create([
                 'booking_id'  => $booking->id,
@@ -89,7 +99,7 @@ class BookingController extends Controller {
             ]);
         }
 
-        return redirect()->route('admin.bookings.show', $booking)->with('success', 'Booking berhasil diupdate.');
+        return redirect()->route('admin.bookings.show', $booking)->with('success', 'Booking & Kalkulasi Biaya berhasil diupdate.');
     }
 
     public function destroy(Booking $booking) {

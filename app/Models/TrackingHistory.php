@@ -11,4 +11,6 @@ class TrackingHistory extends Model {
 
     public function booking()   { return $this->belongsTo(Booking::class); }
     public function updatedBy() { return $this->belongsTo(User::class, 'updated_by'); }
+
+
 }

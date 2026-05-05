@@ -1,131 +1,98 @@
 @extends('layouts.user')
-@section('title', 'Detail Pesanan')
+
+@section('title', 'Detail Pesanan — Reng Laundry')
 
 @section('content')
-<div class="row justify-content-center">
-<div class="col-md-8">
-
-<div class="d-flex justify-content-between align-items-center mb-3">
-    <h5 class="fw-bold mb-0">Detail Pesanan</h5>
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 class="fw-bold text-white mb-0">Detail Pesanan</h4>
     <a href="{{ route('user.bookings.index') }}" class="btn btn-sm btn-outline-secondary">
-        ← Kembali
+        <i class="bi bi-arrow-left me-1"></i> Kembali
     </a>
 </div>
 
-{{-- Info Booking --}}
-<div class="card border-0 shadow-sm mb-3">
-    <div class="card-header bg-white d-flex justify-content-between align-items-center py-3">
-        <span class="fw-bold">{{ $booking->booking_code }}</span>
-        <span class="badge bg-{{ $booking->getStatusColor() }} fs-6">
-            {{ $booking->getStatusLabel() }}
-        </span>
-    </div>
-    <div class="card-body">
-        <div class="row g-3">
-            <div class="col-sm-6">
-                <div class="small text-muted">Paket</div>
-                <div class="fw-semibold">{{ $booking->package->name }}</div>
-            </div>
-            <div class="col-sm-6">
-                <div class="small text-muted">Tipe</div>
-                <div>{{ $booking->package->getTypeLabel() }}</div>
-            </div>
-            @if($booking->weight)
-            <div class="col-sm-6">
-                <div class="small text-muted">Berat</div>
-                <div>{{ $booking->weight }} kg</div>
-            </div>
-            @endif
-            @if($booking->quantity > 1)
-            <div class="col-sm-6">
-                <div class="small text-muted">Jumlah</div>
-                <div>{{ $booking->quantity }} pcs</div>
-            </div>
-            @endif
-            <div class="col-sm-6">
-                <div class="small text-muted">Total Biaya</div>
-                <div class="fw-bold text-success fs-5">
-                    Rp {{ number_format($booking->total_price, 0, ',', '.') }}
-                </div>
-            </div>
-            <div class="col-sm-6">
-                <div class="small text-muted">Tanggal Booking</div>
-                <div>{{ $booking->created_at->format('d M Y, H:i') }}</div>
-            </div>
-            @if($booking->pickup_date)
-            <div class="col-sm-6">
-                <div class="small text-muted">Tanggal Jemput</div>
-                <div>{{ $booking->pickup_date->format('d M Y') }}</div>
-            </div>
-            @endif
-            @if($booking->estimated_finish)
-            <div class="col-sm-6">
-                <div class="small text-muted">Est. Selesai</div>
-                <div>{{ $booking->estimated_finish->format('d M Y') }}</div>
-            </div>
-            @endif
-            @if($booking->pickup_address)
-            <div class="col-12">
-                <div class="small text-muted">Alamat Jemput</div>
-                <div>{{ $booking->pickup_address }}</div>
-            </div>
-            @endif
-            @if($booking->notes)
-            <div class="col-12">
-                <div class="small text-muted">Catatan Kamu</div>
-                <div class="bg-light rounded p-2 small">{{ $booking->notes }}</div>
-            </div>
-            @endif
-            @if($booking->admin_notes)
-            <div class="col-12">
-                <div class="small text-muted">Catatan dari Admin</div>
-                <div class="alert alert-info py-2 mb-0 small">
-                    <i class="bi bi-info-circle me-1"></i>{{ $booking->admin_notes }}
-                </div>
-            </div>
-            @endif
-        </div>
-    </div>
-</div>
-
-{{-- Tracking Timeline --}}
-<div class="card border-0 shadow-sm">
-    <div class="card-header bg-white py-3">
-        <h6 class="mb-0 fw-semibold">
-            <i class="bi bi-geo-alt text-primary"></i> Status Tracking
-        </h6>
-    </div>
-    <div class="card-body">
-        @forelse($booking->trackingHistories as $t)
-        <div class="d-flex gap-3 mb-3">
-            <div style="min-width:36px;text-align:center">
-                <div class="rounded-circle bg-{{ \App\Models\Booking::$statusLabels[$t->status]['color'] ?? 'secondary' }}
-                            d-flex align-items-center justify-content-center mx-auto"
-                     style="width:36px;height:36px">
-                    <i class="bi bi-check-lg text-white"></i>
-                </div>
-                @if(!$loop->last)
-                    <div class="border-start mx-auto mt-1" style="height:18px;width:0"></div>
-                @endif
-            </div>
+<div class="card border-0 shadow-lg" style="background: #1e293b; border-radius: 24px; overflow: hidden;">
+    <div class="card-body p-4 p-md-5">
+        {{-- Bagian 1: Header & Status --}}
+        <div class="d-flex justify-content-between align-items-start mb-5">
             <div>
-                <div class="fw-semibold small">
-                    {{ \App\Models\Booking::$statusLabels[$t->status]['label'] ?? $t->status }}
+                <div class="text-white-50 small mb-1 text-uppercase fw-bold" style="letter-spacing: 1px;">ID Booking</div>
+                <h4 class="fw-bold text-info mb-0">{{ $booking->booking_code }}</h4>
+            </div>
+            <span class="badge rounded-pill px-4 py-2"
+                  style="background: {{ $booking->status == 'cancelled' ? '#ef4444' : '#3b82f6' }}; font-size: 0.75rem; font-weight: 700;">
+                {{ strtoupper($booking->status) }}
+            </span>
+        </div>
+
+        {{-- Bagian 2: Detail Informasi Utama --}}
+        <div class="row g-4 mb-5">
+            <div class="col-md-6">
+                <div class="text-white-50 small mb-1 text-uppercase fw-bold" style="font-size: 0.7rem;">Paket Laundry</div>
+                <h3 class="fw-bold text-white mb-1">{{ $booking->package->name }}</h3>
+                <div class="fs-4 fw-bold text-success">Rp {{ number_format($booking->total_price, 0, ',', '.') }}</div>
+                <div class="text-white-50 small mt-2 bg-dark bg-opacity-25 d-inline-block px-2 py-1 rounded">
+                    Rincian: {{ $booking->weight ?? 0 }} kg x Rp {{ number_format($booking->package->price, 0, ',', '.') }}
                 </div>
-                @if($t->description)
-                    <div class="text-muted small">{{ $t->description }}</div>
-                @endif
-                <div class="text-muted" style="font-size:.72rem">
-                    {{ $t->created_at->format('d M Y, H:i') }}
+            </div>
+            <div class="col-md-6">
+                <div class="row g-3">
+                    <div class="col-12">
+                        <div class="text-white-50 small mb-1 text-uppercase fw-bold" style="font-size: 0.7rem;">Pelanggan</div>
+                        <div class="text-white fw-bold">{{ $booking->user->name }}</div>
+                        <div class="text-white-50 small">{{ $booking->user->phone ?? '-' }}</div>
+                    </div>
+                    <div class="col-12 mt-3">
+                        <div class="text-white-50 small mb-1 text-uppercase fw-bold" style="font-size: 0.7rem;">Alamat Penjemputan</div>
+                        <div class="text-white small">{{ $booking->pickup_address ?? 'Antar Sendiri' }}</div>
+                    </div>
                 </div>
             </div>
         </div>
-        @empty
-        <p class="text-muted small">Belum ada riwayat tracking</p>
-        @endforelse
-    </div>
-</div>
 
-</div>
+        {{-- Bagian 3: Area Catatan --}}
+        <div class="row g-3 mb-5">
+            <div class="col-md-6">
+                <div class="p-3 h-100" style="background: rgba(15, 23, 42, 0.4); border-radius: 15px; border: 1px solid rgba(255,255,255,0.05);">
+                    <div class="text-info small mb-2 text-uppercase fw-bold" style="font-size: 0.65rem;">Catatan Anda</div>
+                    <div class="text-white small fst-italic">"{{ $booking->notes ?? 'Tidak ada catatan khusus.' }}"</div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="p-3 h-100" style="background: rgba(139, 92, 246, 0.05); border-radius: 15px; border: 1px solid rgba(139, 92, 246, 0.2);">
+                    <div class="text-purple small mb-2 text-uppercase fw-bold" style="font-size: 0.65rem; color: #a78bfa;">Pesan dari Admin</div>
+                    <div class="text-white small">"{{ $booking->admin_notes ?? 'Cucianmu segera kami proses ya!' }}"</div>
+                </div>
+            </div>
+        </div>
+
+        {{-- Bagian 4: Riwayat Tracking (Disatukan) --}}
+        <div class="mt-5 pt-4 border-top border-secondary">
+            <h6 class="fw-bold text-white mb-4"><i class="bi bi-clock-history me-2 text-info"></i>Riwayat Status & Progres</h6>
+
+            <div class="ps-2">
+                @forelse($booking->trackingHistories()->latest()->get() as $track)
+                <div class="position-relative ps-4 pb-4" style="border-left: 2px solid {{ $track->status == 'cancelled' ? '#ef4444' : '#3b82f6' }};">
+                    {{-- Dot --}}
+                    <div class="position-absolute" style="left: -9px; top: 0; width: 16px; height: 16px; border-radius: 50%; background: {{ $track->status == 'cancelled' ? '#ef4444' : '#3b82f6' }}; border: 3px solid #1e293b;"></div>
+
+                    <div class="d-flex flex-column">
+                        <span class="fw-bold {{ $track->status == 'cancelled' ? 'text-danger' : 'text-info' }} small text-uppercase mb-1" style="letter-spacing: 0.5px;">
+                            {{ $track->status }}
+                        </span>
+                        @if($track->description)
+                            <span class="text-white mb-2" style="font-size: 0.9rem;">{{ $track->description }}</span>
+                        @endif
+                        {{-- Warna Waktu Diperbaiki ke text-white-50 agar kelihatan --}}
+                        <span class="text-white-50" style="font-size: 0.75rem;">
+                            <i class="bi bi-calendar3 me-1"></i> {{ $track->created_at->isoFormat('DD MMMM YYYY, HH:mm') }}
+                        </span>
+                    </div>
+                </div>
+                @empty
+                <div class="text-center py-3 text-white-50 small italic">Belum ada pembaruan status.</div>
+                @endforelse
+            </div>
+        </div>
+    </div>
 </div>
 @endsection

@@ -62,8 +62,12 @@
                         </td>
                         <td class="small">{{ $b->user->name }}</td>
                         <td class="small">{{ $b->package->name }}</td>
+                        {{-- Baris ke-58: Ganti menjadi seperti ini --}}
                         <td class="small fw-semibold">
-                            Rp {{ number_format($b->total_price, 0, ',', '.') }}
+                            Rp {{ number_format($b->calculateTotalPrice(), 0, ',', '.') }}
+                            @if($b->weight)
+                                <div class="text-muted" style="font-size: 10px;">({{ $b->weight }} kg)</div>
+                            @endif
                         </td>
                         <td class="small">{{ $b->created_at->format('d/m/Y') }}</td>
                         <td>

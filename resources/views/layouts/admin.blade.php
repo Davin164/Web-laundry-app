@@ -47,6 +47,26 @@
             box-shadow: 0 1px 6px rgba(0,0,0,.06); border-left: 4px solid;
             height: 100%;
         }
+
+        @media (max-width: 991.98px) {
+    /* Gunakan .sidebar sesuai dengan class di HTML kamu */
+    .sidebar {
+        left: -250px; /* Sembunyikan sidebar ke kiri */
+        transition: all 0.3s ease;
+        z-index: 1001; /* Pastikan di atas topbar */
+    }
+
+    /* Class untuk memunculkan sidebar */
+    .sidebar.active {
+        left: 0 !important;
+    }
+
+    /* Buat konten utama memenuhi layar saat mobile */
+    .main-content {
+        margin-left: 0 !important;
+        width: 100%;
+    }
+}
     </style>
 </head>
 <body>
@@ -103,6 +123,10 @@
 
 <div class="main-content">
     <div class="topbar">
+    <!-- Tambahkan tombol ini -->
+    <button id="sidebarToggle" class="btn d-lg-none me-2 p-0 border-0">
+        <i class="bi bi-list fs-4"></i>
+    </button>
         <h6 class="mb-0 fw-semibold text-dark">@yield('page-title', 'Dashboard')</h6>
         <div class="d-flex align-items-center gap-3">
             <span class="badge bg-danger">Admin</span>
@@ -130,5 +154,28 @@
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 @stack('scripts')
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const toggleBtn = document.getElementById('sidebarToggle');
+        const sidebar = document.querySelector('.sidebar');
+        const mainContent = document.querySelector('.main-content');
+
+        if (toggleBtn && sidebar) {
+            toggleBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                sidebar.classList.toggle('active');
+            });
+        }
+
+        // Klik di area konten utama akan menutup sidebar (khusus mobile)
+        if (mainContent) {
+            mainContent.addEventListener('click', function() {
+                if (window.innerWidth < 992) {
+                    sidebar.classList.remove('active');
+                }
+            });
+        }
+    });
+</script>
 </body>
 </html>
