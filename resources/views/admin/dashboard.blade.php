@@ -4,7 +4,6 @@
 
 @section('content')
 
-{{-- 1. Row Statistik Utama --}}
 <div class="row g-3 mb-4">
     <div class="col-6 col-md-3">
         <div class="stat-card" style="border-left: 4px solid #2563eb; background: #fff; padding: 1.2rem; border-radius: 12px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
@@ -36,7 +35,6 @@
     </div>
 </div>
 
-{{-- 2. Row Revenue --}}
 <div class="row g-3 mb-4">
     <div class="col-md-6">
         <div class="card border-0 shadow-sm p-4 h-100" style="border-radius: 15px; background: linear-gradient(135deg, #8b5cf6, #3b82f6); color: white;">
@@ -62,7 +60,6 @@
 </div>
 
 <div class="row g-3 mb-4">
-    {{-- Tabel Booking Terbaru --}}
     <div class="col-lg-8">
         <div class="card border-0 shadow-sm mb-3" style="border-radius: 15px;">
             <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
@@ -97,7 +94,6 @@
             </div>
         </div>
 
-        {{-- GRAFIK PENJUALAN (YANG SEMPAT HILANG) --}}
         <div class="card border-0 shadow-sm p-4" style="border-radius: 15px; background: #fff;">
             <h6 class="fw-bold mb-4">Grafik Penjualan Bulanan</h6>
             <div style="height: 300px;">
@@ -106,7 +102,6 @@
         </div>
     </div>
 
-    {{-- Chart Persentase Status --}}
     <div class="col-lg-4">
         <div class="card border-0 shadow-sm p-4 h-100" style="border-radius: 15px; background: #fff;">
             <h6 class="fw-bold mb-4 text-center">Persentase Status</h6>
@@ -122,11 +117,9 @@
     </div>
 </div>
 
-{{-- Scripts Chart.js --}}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 <script>
 document.addEventListener("DOMContentLoaded", function() {
-    // 1. Line Chart Penjualan
     new Chart(document.getElementById('revenueChart'), {
         type: 'line',
         data: {
@@ -152,7 +145,6 @@ document.addEventListener("DOMContentLoaded", function() {
         }
     });
 
-    // 2. Doughnut Chart Status
     new Chart(document.getElementById('statusChart'), {
         type: 'doughnut',
         data: {

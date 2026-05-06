@@ -80,7 +80,7 @@ class BookingController extends Controller {
 
         $oldStatus = $booking->status;
 
-        // LOGIKA PERBAIKAN: Hitung ulang total price jika ada berat yang diinput atau perbarui dari berat lama
+        //Hitung ulang total price jika ada berat yang diinput atau perbarui dari berat lama
         $weight = $request->input('weight', $booking->weight);
         if ($booking->package->type === 'kiloan' && $weight) {
             $data['total_price'] = $booking->package->price * $weight;

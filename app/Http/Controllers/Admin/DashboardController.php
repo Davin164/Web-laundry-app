@@ -32,7 +32,7 @@ class DashboardController extends Controller {
     $bookingsByStatus = Booking::selectRaw('status, count(*) as total')
         ->groupBy('status')->pluck('total', 'status');
 
-    // 3. Data Grafik Penjualan Riil (SQLite format)
+    // 3. Data Grafik Penjualan Real (SQLite format)
     $monthlyRevenue = Booking::whereNotIn('status', ['cancelled'])
         ->selectRaw('strftime("%m", created_at) as month, SUM(total_price) as total')
         ->whereYear('created_at', now()->year)

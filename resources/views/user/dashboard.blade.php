@@ -4,7 +4,6 @@
 
 @section('content')
 <div class="row g-4">
-    {{-- 1. BAGIAN ALERT SUKSES (DITARUH DI SINI) --}}
     @if(session('success'))
     <div class="col-12">
         <div class="alert alert-success alert-dismissible fade show border-0 shadow-lg mb-0" role="alert" style="background: rgba(16, 185, 129, 0.2); color: #10b981; border-radius: 12px;">
@@ -20,7 +19,6 @@
     </div>
     @endif
 
-    {{-- 2. Hero Section --}}
     <div class="col-12">
         <div class="card border-0 p-4 shadow-lg" style="background: linear-gradient(225deg, #4c1d95 0%, #1e1b4b 100%); overflow: hidden;">
             <div class="row align-items-center">
@@ -31,7 +29,6 @@
                         <i class="bi bi-plus-lg me-1"></i> Mulai Booking
                     </a>
                 </div>
-                {{-- Menampilkan Avatar di Hero --}}
                 <div class="col-md-4 text-center d-none d-md-block">
                     @if(auth()->user()->avatar)
                         <img src="{{ asset('storage/' . auth()->user()->avatar) }}" class="rounded-circle border border-4 border-white border-opacity-10 shadow-lg" style="width: 120px; height: 120px; object-fit: cover;">
@@ -45,7 +42,6 @@
         </div>
     </div>
 
-    {{-- 3. Paket Pilihan --}}
     <div class="col-12 mt-5">
         <h5 class="fw-bold mb-4">✨ Paket Laundry Pilihan</h5>
         <div class="row g-3">
@@ -63,7 +59,6 @@
         </div>
     </div>
 
-    {{-- 4. Testimoni --}}
     <div class="col-12 mt-5 mb-5">
         <div class="d-flex justify-content-between align-items-center mb-4 text-white">
             <h5 class="fw-bold mb-0">💬 Apa Kata Mereka?</h5>

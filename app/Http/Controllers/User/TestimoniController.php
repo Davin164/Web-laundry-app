@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\User;
 
 use App\Http\Controllers\Controller;
-use App\Models\Testimoni; // WAJIB: Tambahkan ini agar model terbaca
+use App\Models\Testimoni;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth; // Tambahkan ini untuk Auth
 
@@ -21,9 +21,9 @@ class TestimoniController extends Controller
             'review' => 'required|string|min:5'
         ]);
 
-        // Gunakan Testimoni::create secara langsung karena sudah di-import di atas
+
         Testimoni::create([
-            'user_id' => Auth::id(), // Gunakan Auth::id() lebih aman
+            'user_id' => Auth::id(),
             'rating' => $request->rating,
             'review' => $request->review,
         ]);
@@ -33,7 +33,6 @@ class TestimoniController extends Controller
 
     public function list()
     {
-        // Gunakan Testimoni::with...
         $testimonis = Testimoni::with('user')
             ->where('is_visible', true)
             ->latest()

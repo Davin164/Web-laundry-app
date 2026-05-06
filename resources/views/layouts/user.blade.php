@@ -21,15 +21,14 @@
             color: var(--text-main);
             font-family: 'Inter', 'Segoe UI', sans-serif;
             min-height: 100vh;
-            font-size: 0.9rem; /* Mengecilkan font dasar */
+            font-size: 0.9rem;
         }
 
-        /* Navbar Lebih Ramping */
         .navbar {
             background: rgba(15, 23, 42, 0.9) !important;
             backdrop-filter: blur(12px);
             border-bottom: 1px solid rgba(255,255,255,0.08);
-            padding: 0.5rem 0; /* Padding navbar dikurangi */
+            padding: 0.5rem 0;
         }
 
         .navbar-brand { font-weight: 800; font-size: 1.2rem; color: #fff !important; }
@@ -42,16 +41,15 @@
         .nav-link {
             color: rgba(255,255,255,0.7) !important;
             transition: 0.3s;
-            font-size: 0.85rem; /* Font menu lebih kecil */
+            font-size: 0.85rem;
             padding: 0.5rem 0.8rem !important;
         }
         .nav-link:hover, .nav-link.active { color: var(--accent-blue) !important; }
 
-        /* Card & UI Elements */
         .card {
             background: var(--surface);
             border: 1px solid rgba(255,255,255,0.05);
-            border-radius: 15px; /* Radius lebih kecil */
+            border-radius: 15px;
             color: var(--text-main);
         }
 
@@ -62,7 +60,6 @@
             padding: 0.75rem 1rem;
         }
 
-        /* Tabel & Form Ramping */
         .table { font-size: 0.85rem; }
         .form-control, .form-select {
             background-color: rgba(15, 23, 42, 0.5) !important;
@@ -80,7 +77,6 @@
             font-weight: 600;
         }
 
-        /* Dropdown Akun Lebih Padat */
         .dropdown-menu {
             min-width: 180px;
             padding: 0.5rem 0;

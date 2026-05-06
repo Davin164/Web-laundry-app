@@ -3,7 +3,6 @@
 @section('page-title', 'Tracking Pesanan')
 
 @section('content')
-{{-- Search --}}
 <div class="card border-0 shadow-sm mb-3">
     <div class="card-body py-3">
         <form method="GET" class="row g-2">
@@ -31,7 +30,6 @@
     </div>
     <div class="card-body">
         <div class="row g-3 align-items-start">
-            {{-- Timeline --}}
             <div class="col-md-6">
                 <div class="small text-muted fw-semibold mb-2">Riwayat Tracking</div>
                 @forelse($b->trackingHistories->take(4) as $t)
@@ -52,7 +50,6 @@
                 @endforelse
             </div>
 
-            {{-- Update Form --}}
             <div class="col-md-6">
                 <div class="small text-muted fw-semibold mb-2">Update Status</div>
                 <form method="POST" action="{{ route('admin.tracking.update', $b) }}">

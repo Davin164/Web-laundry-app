@@ -11,6 +11,7 @@ use Carbon\Carbon;
 use Illuminate\View\View;
 use Illuminate\Http\RedirectResponse;
 
+// MASIH DALAM TAHAP PENGEMBANGAN BELUM ADA FUNCTION YANG TERPAKAI
 class ForgotPasswordController extends Controller
 {
     public function showLinkRequestForm(): View

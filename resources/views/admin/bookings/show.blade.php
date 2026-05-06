@@ -4,9 +4,7 @@
 
 @section('content')
 <div class="row g-3">
-    {{-- Kiri: Info + Update --}}
     <div class="col-lg-8">
-        {{-- Info Booking --}}
         <div class="card border-0 shadow-sm mb-3">
             <div class="card-header bg-white d-flex justify-content-between align-items-center py-3">
                 <span class="fw-bold">{{ $booking->booking_code }}</span>
@@ -47,7 +45,6 @@
                     <div class="col-sm-6">
                         <div class="small text-muted">Total Biaya</div>
                         <div class="fw-bold text-success fs-5">
-                            {{-- Menampilkan Harga Riil (Berat x Harga Paket) --}}
                             Rp {{ number_format($booking->weight * ($booking->package->price ?? 0), 0, ',', '.') }}
                         </div>
                         <div class="text-muted" style="font-size: 0.75rem;">
@@ -144,7 +141,6 @@
         </div>
     </div>
 
-    {{-- Kanan: Timeline Tracking --}}
     <div class="col-lg-4">
         <div class="card border-0 shadow-sm">
             <div class="card-header bg-white py-3">

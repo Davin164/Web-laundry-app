@@ -62,7 +62,6 @@
                         </td>
                         <td class="small">{{ $b->user->name }}</td>
                         <td class="small">{{ $b->package->name }}</td>
-                        {{-- Baris ke-58: Ganti menjadi seperti ini --}}
                         <td class="small fw-semibold">
                             Rp {{ number_format($b->calculateTotalPrice(), 0, ',', '.') }}
                             @if($b->weight)

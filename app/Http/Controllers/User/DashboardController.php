@@ -5,9 +5,9 @@ namespace App\Http\Controllers\User;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Hash; // Sudah di-import
-use Illuminate\Support\Facades\Storage; // Sudah di-import
-use Illuminate\Validation\Rules\Password; // Sudah di-import
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\Rules\Password;
 use Illuminate\View\View;
 use Illuminate\Http\RedirectResponse;
 use App\Models\User;
@@ -43,12 +43,12 @@ class DashboardController extends Controller
             'email'  => 'required|email|unique:users,email,' . $user->id,
             'avatar' => 'nullable|image|mimes:jpeg,png,jpg|max:2048',
             'current_password' => 'nullable|required_with:new_password|current_password',
-            'new_password'     => ['nullable', 'confirmed', Password::defaults()], // DISINI: Cukup tulis Password
+            'new_password'     => ['nullable', 'confirmed', Password::defaults()],
         ]);
 
         if ($request->hasFile('avatar')) {
             if ($user->avatar) {
-                Storage::delete('public/' . $user->avatar); // DISINI: Cukup tulis Storage
+                Storage::delete('public/' . $user->avatar);
             }
             $path = $request->file('avatar')->store('avatars', 'public');
             $user->avatar = $path;
@@ -58,7 +58,7 @@ class DashboardController extends Controller
         $user->email = $request->email;
 
         if ($request->new_password) {
-            $user->password = Hash::make($request->new_password); // DISINI: Cukup tulis Hash
+            $user->password = Hash::make($request->new_password);
         }
 
         $user->save();

@@ -1,4 +1,5 @@
-@extends('layouts.auth') {{-- Gunakan layout auth Anda --}}
+{{-- MASIH DALAM PENGEMBANGAN--}}
+@extends('layouts.auth')
 @section('content')
 <div class="card border-0 shadow-lg" style="background: #1e293b; border-radius: 15px;">
     <div class="card-body p-4">

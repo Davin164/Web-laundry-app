@@ -21,7 +21,6 @@
                     @csrf
                     @method('PUT')
 
-                    {{-- Section Foto Profil --}}
                     <div class="text-center mb-5">
                         <div class="position-relative d-inline-block">
                             @if($user && $user->avatar)

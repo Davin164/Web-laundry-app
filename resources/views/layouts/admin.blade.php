@@ -49,19 +49,16 @@
         }
 
         @media (max-width: 991.98px) {
-    /* Gunakan .sidebar sesuai dengan class di HTML kamu */
     .sidebar {
-        left: -250px; /* Sembunyikan sidebar ke kiri */
+        left: -250px;
         transition: all 0.3s ease;
-        z-index: 1001; /* Pastikan di atas topbar */
+        z-index: 1001;
     }
 
-    /* Class untuk memunculkan sidebar */
     .sidebar.active {
         left: 0 !important;
     }
 
-    /* Buat konten utama memenuhi layar saat mobile */
     .main-content {
         margin-left: 0 !important;
         width: 100%;
@@ -123,7 +120,6 @@
 
 <div class="main-content">
     <div class="topbar">
-    <!-- Tambahkan tombol ini -->
     <button id="sidebarToggle" class="btn d-lg-none me-2 p-0 border-0">
         <i class="bi bi-list fs-4"></i>
     </button>
@@ -167,7 +163,6 @@
             });
         }
 
-        // Klik di area konten utama akan menutup sidebar (khusus mobile)
         if (mainContent) {
             mainContent.addEventListener('click', function() {
                 if (window.innerWidth < 992) {
