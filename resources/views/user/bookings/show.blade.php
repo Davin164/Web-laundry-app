@@ -12,7 +12,6 @@
 
 <div class="card border-0 shadow-lg" style="background: #1e293b; border-radius: 24px; overflow: hidden;">
     <div class="card-body p-4 p-md-5">
-        {{-- Bagian 1: Header & Status --}}
         <div class="d-flex justify-content-between align-items-start mb-5">
             <div>
                 <div class="text-white-50 small mb-1 text-uppercase fw-bold" style="letter-spacing: 1px;">ID Booking</div>
@@ -23,8 +22,6 @@
                 {{ strtoupper($booking->status) }}
             </span>
         </div>
-
-        {{-- Bagian 2: Detail Informasi Utama --}}
         <div class="row g-4 mb-5">
             <div class="col-md-6">
                 <div class="text-white-50 small mb-1 text-uppercase fw-bold" style="font-size: 0.7rem;">Paket Laundry</div>
@@ -48,8 +45,6 @@
                 </div>
             </div>
         </div>
-
-        {{-- Bagian 3: Area Catatan --}}
         <div class="row g-3 mb-5">
             <div class="col-md-6">
                 <div class="p-3 h-100" style="background: rgba(15, 23, 42, 0.4); border-radius: 15px; border: 1px solid rgba(255,255,255,0.05);">
@@ -64,15 +59,12 @@
                 </div>
             </div>
         </div>
-
-        {{-- Bagian 4: Riwayat Tracking (Disatukan) --}}
         <div class="mt-5 pt-4 border-top border-secondary">
             <h6 class="fw-bold text-white mb-4"><i class="bi bi-clock-history me-2 text-info"></i>Riwayat Status & Progres</h6>
 
             <div class="ps-2">
                 @forelse($booking->trackingHistories()->latest()->get() as $track)
                 <div class="position-relative ps-4 pb-4" style="border-left: 2px solid {{ $track->status == 'cancelled' ? '#ef4444' : '#3b82f6' }};">
-                    {{-- Dot --}}
                     <div class="position-absolute" style="left: -9px; top: 0; width: 16px; height: 16px; border-radius: 50%; background: {{ $track->status == 'cancelled' ? '#ef4444' : '#3b82f6' }}; border: 3px solid #1e293b;"></div>
 
                     <div class="d-flex flex-column">
@@ -82,7 +74,6 @@
                         @if($track->description)
                             <span class="text-white mb-2" style="font-size: 0.9rem;">{{ $track->description }}</span>
                         @endif
-                        {{-- Warna Waktu Diperbaiki ke text-white-50 agar kelihatan --}}
                         <span class="text-white-50" style="font-size: 0.75rem;">
                             <i class="bi bi-calendar3 me-1"></i> {{ $track->created_at->isoFormat('DD MMMM YYYY, HH:mm') }}
                         </span>

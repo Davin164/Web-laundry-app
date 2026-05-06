@@ -1,3 +1,6 @@
 *
 !.gitignore
-!database.sqlite
+!database/
+
+# ignore semua file sqlite
+*.sqlite

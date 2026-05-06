@@ -30,7 +30,13 @@ class BookingController extends Controller {
         ]);
 
         $package = Package::findOrFail($data['package_id']);
-        $qty = $package->type === 'kiloan' ? ($data['weight'] ?? 1) : ($data['quantity'] ?? 1);
+
+        // Tentukan qty berdasarkan tipe paket
+        if ($package->type === 'satuan') {
+            $qty = $data['quantity'] ?? 1;
+        } else {
+            $qty = $data['weight'] ?? 1;
+        }
 
         $data['user_id']          = Auth::id();
         $data['total_price']      = $package->price * $qty;
@@ -47,7 +53,8 @@ class BookingController extends Controller {
             'updated_by'  => Auth::id(),
         ]);
 
-        return redirect()->route('user.bookings.show', $booking)->with('success', 'Booking berhasil! Kode: '.$booking->booking_code);
+        return redirect()->route('user.bookings.show', $booking)
+            ->with('success', 'Booking berhasil! Kode: '.$booking->booking_code);
     }
 
     public function show(Booking $booking) {

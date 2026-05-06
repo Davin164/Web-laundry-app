@@ -65,4 +65,9 @@ class DashboardController extends Controller
 
         return redirect()->route('user.dashboard')->with('success', 'Profil Anda berhasil diperbarui!');
     }
+    public function servicesIndex()
+    {
+        $packages = Package::orderBy('price')->get();
+        return view('user.services', compact('packages'));
+    }
 }

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'Admin') — LaundryKu</title>
+    <title>@yield('title', 'Admin') — RengLaundry</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
     <style>
@@ -69,7 +69,7 @@
 <body>
 
 <div class="sidebar">
-    <div class="brand">🫧 Laundry<span>Ku</span></div>
+    <div class="brand">🫧 Reng<span>Laundry</span></div>
     <nav class="nav flex-column mt-1">
         <div class="section-label">Utama</div>
         <a href="{{ route('admin.dashboard') }}"

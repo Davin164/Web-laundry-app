@@ -56,4 +56,6 @@ Route::prefix('user')->name('user.')->middleware(['auth', 'user'])->group(functi
     Route::get('/testimoni',      [TestimoniController::class, 'index'])->name('testimoni.index');
     Route::post('/testimoni',     [TestimoniController::class, 'store'])->name('testimoni.store');
     Route::get('/testimoni/list', [TestimoniController::class, 'list'])->name('testimoni.list');
+
+    Route::get('/layanan', [UserDashboardController::class, 'servicesIndex'])->name('services');
 });

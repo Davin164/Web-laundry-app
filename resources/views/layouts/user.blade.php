@@ -89,7 +89,7 @@
 
 <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
     <div class="container">
-        <a class="navbar-brand" href="{{ route('user.dashboard') }}">🫧 Reng <span>Laundry</span></a>
+        <a class="navbar-brand" href="{{ route('user.dashboard') }}">🫧 Reng<span>Laundry</span></a>
 
         <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navUser">
             <span class="navbar-toggler-icon" style="font-size: 0.8rem;"></span>
@@ -98,6 +98,7 @@
         <div class="collapse navbar-collapse" id="navUser">
             <ul class="navbar-nav me-auto">
                 <li class="nav-item"><a class="nav-link {{ request()->routeIs('user.dashboard') ? 'active' : '' }}" href="{{ route('user.dashboard') }}">Dashboard</a></li>
+                <li class="nav-item"><a class="nav-link {{ request()->routeIs('user.services') ? 'active' : '' }}" href="{{ route('user.services') }}">Layanan</a></li>
                 <li class="nav-item"><a class="nav-link {{ request()->routeIs('user.bookings.create') ? 'active' : '' }}" href="{{ route('user.bookings.create') }}">Booking Baru</a></li>
                 <li class="nav-item"><a class="nav-link {{ request()->routeIs('user.bookings.index') ? 'active' : '' }}" href="{{ route('user.bookings.index') }}">Pesanan Saya</a></li>
                 <li class="nav-item"><a class="nav-link {{ request()->routeIs('user.tracking*') ? 'active' : '' }}" href="{{ route('user.tracking.index') }}">Tracking</a></li>
@@ -151,7 +152,7 @@
 <div class="container py-3">
     @yield('content')
 </div>
-
+@stack('scripts')
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

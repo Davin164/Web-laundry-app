@@ -4,7 +4,6 @@
 @section('content')
 <h5 class="fw-bold mb-3">Tracking Pesanan</h5>
 
-{{-- Cek by kode --}}
 <div class="card border-0 shadow-sm mb-4">
     <div class="card-body">
         <h6 class="fw-semibold mb-3"><i class="bi bi-search"></i> Cek Status by Kode Booking</h6>
@@ -22,7 +21,6 @@
     </div>
 </div>
 
-{{-- Daftar pesanan --}}
 <h6 class="fw-semibold mb-2">Semua Pesanan Saya</h6>
 <div class="row g-3">
     @forelse($bookings as $b)
@@ -35,15 +33,15 @@
                         {{ $b->getStatusLabel() }}
                     </span>
                 </div>
-                <div class="text-muted small mb-1">{{ $b->package->name }}</div>
+                <div class="text-white-50 small mb-1">{{ $b->package->name }}</div>
                 <div class="fw-semibold small mb-2">
                     Rp {{ number_format($b->total_price, 0, ',', '.') }}
                 </div>
-                <div class="text-muted" style="font-size:.75rem">
+                <div class="text-white-50" style="font-size:.75rem">
                     Booking: {{ $b->created_at->format('d M Y') }}
                 </div>
                 @if($b->estimated_finish)
-                <div class="text-muted" style="font-size:.75rem">
+                <div class="text-white-50" style="font-size:.75rem">
                     Est. Selesai: {{ $b->estimated_finish->format('d M Y') }}
                 </div>
                 @endif
@@ -55,7 +53,7 @@
         </div>
     </div>
     @empty
-    <div class="col-12 text-center text-muted py-5">
+    <div class="col-12 text-center text-white-50 py-5">
         <i class="bi bi-geo-alt fs-1 d-block mb-2 opacity-25"></i>
         Belum ada pesanan.
         <a href="{{ route('user.bookings.create') }}">Buat booking sekarang</a>

@@ -13,7 +13,6 @@
 <div class="row g-3">
     @forelse($bookings as $b)
     <div class="col-12 col-md-6 col-lg-4">
-        {{-- Card Dark sesuai gambar ke-2 --}}
         <div class="card border-0 shadow-sm p-4 h-100" style="background: #1e293b; border-radius: 20px;">
             <div class="d-flex justify-content-between align-items-start mb-3">
                 <span class="fw-bold text-white fs-5" style="letter-spacing: 0.5px;">

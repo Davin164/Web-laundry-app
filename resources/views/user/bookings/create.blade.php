@@ -18,6 +18,7 @@
 
         <form method="POST" action="{{ route('user.bookings.store') }}">
             @csrf
+            {{-- token --}}
             <div class="mb-3">
                 <label class="form-label fw-semibold small">Pilih Paket Laundry</label>
                 <select name="package_id" class="form-select" id="pkg" required>
@@ -36,8 +37,6 @@
                     @endforeach
                 </select>
             </div>
-
-            {{-- Info paket --}}
             <div id="pkg_info" class="alert alert-info py-2 small d-none mb-3"></div>
 
             <div class="row g-3 mb-3">
@@ -56,7 +55,7 @@
                 <div class="col-md-7">
                     <label class="form-label fw-semibold small">Estimasi Biaya</label>
                     <input type="text" id="total_est" class="form-control fw-bold text-success"
-                           readonly placeholder="—" style="background:#f8fafc">
+                           readonly placeholder="—">
                 </div>
             </div>
 
@@ -107,34 +106,49 @@ const total  = document.getElementById('total_est');
 const info   = document.getElementById('pkg_info');
 
 function calc() {
-    const opt   = pkg.options[pkg.selectedIndex];
+    const opt = pkg.options[pkg.selectedIndex];
+    if (!opt || !opt.dataset.price) {
+        total.value = '—';
+        return;
+    }
+
     const price = parseFloat(opt.dataset.price) || 0;
     const type  = opt.dataset.type;
-    if (!price) { total.value = ''; return; }
-    const qty = type === 'satuan' ? (parseInt(qInput.value)||0) : (parseFloat(wInput.value)||0);
-    total.value = qty > 0
-        ? 'Rp ' + (price * qty).toLocaleString('id-ID')
-        : 'Rp ' + price.toLocaleString('id-ID') + ' / ' + (type==='satuan'?'pcs':'kg');
+    const val   = type === 'satuan' ? (parseInt(qInput.value) || 0) : (parseFloat(wInput.value) || 0);
+
+    if (val > 0) {
+        total.value = 'Rp ' + (price * val).toLocaleString('id-ID');
+    } else {
+        total.value = 'Rp ' + price.toLocaleString('id-ID') + ' / ' + (type === 'satuan' ? 'pcs' : 'kg');
+    }
 }
 
-pkg.addEventListener('change', function () {
-    const opt  = this.options[this.selectedIndex];
-    const type = opt.dataset.type;
-    const days = opt.dataset.days;
-    if (!type) {
+function updateUI() {
+    const opt = pkg.options[pkg.selectedIndex];
+    if (!opt || !opt.value) {
         wWrap.style.display = 'block';
         qWrap.style.display = 'none';
         info.classList.add('d-none');
-        total.value = '';
+        total.value = '—';
         return;
     }
+
+    const type = opt.dataset.type;
+    const days = opt.dataset.days;
+
     wWrap.style.display = type !== 'satuan' ? 'block' : 'none';
     qWrap.style.display = type === 'satuan'  ? 'block' : 'none';
+
     info.classList.remove('d-none');
     info.textContent = `Estimasi selesai dalam ${days} hari kerja setelah laundry dijemput.`;
+
     calc();
-});
+}
+
+pkg.addEventListener('change', updateUI);
 wInput.addEventListener('input', calc);
 qInput.addEventListener('input', calc);
+
+updateUI();
 </script>
 @endpush
