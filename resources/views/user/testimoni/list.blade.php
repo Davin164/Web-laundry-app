@@ -18,7 +18,7 @@
                     <div class="text-warning mb-2" style="font-size: 0.85rem;">
                         {{ str_repeat('★', $t->rating) }}{{ str_repeat('☆', 5 - $t->rating) }}
                     </div>
-                    <p class="mb-3 small text-dark">"{{ $t->review }}"</p>
+                    <p class="mb-3 small text-white small fw-medium">"{{ $t->review }}"</p>
                     <div class="d-flex align-items-center gap-2 mt-auto">
                         <div class="rounded-circle bg-primary d-flex align-items-center justify-content-center text-white"
                              style="width:30px;height:30px;font-size: 0.75rem; font-weight: bold;">
