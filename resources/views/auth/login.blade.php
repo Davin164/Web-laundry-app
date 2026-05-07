@@ -8,8 +8,12 @@
     <style>
         body {
             min-height: 100vh; display: flex; align-items: center; justify-content: center;
-            background: linear-gradient(135deg, #1e293b 0%, #1d4ed8 100%);
             font-family: 'Segoe UI', sans-serif;
+            background-image: url('{{ asset("assets/bg-laundry.jpeg") }}');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
         }
         .login-card {
             background: #fff; border-radius: 1.25rem;
